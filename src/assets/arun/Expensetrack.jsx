@@ -12,7 +12,7 @@ export default function ExpenseTrack() {
   const [itemToEdit, setItemToEdit] = useState(null);
 
   useEffect(() => {
-  axios.get('https://backend-1-m9pj.onrender.com')
+  axios.get('https://backend-1-m9pj.onrender.com/api')
     .then(response => {
       console.log("Test response:", response.data);
     })
@@ -24,7 +24,7 @@ export default function ExpenseTrack() {
 
   const addExpense = (title, amount, id = null) => {
     if (id) {
-      axios.put(`https://backend-1-m9pj.onrender.com/${id}`, { title, amount: Number(amount) })
+      axios.put(`https://backend-1-m9pj.onrender.com/api/${id}`, { title, amount: Number(amount) })
         .then((res) => {
           const updatedList = expenses.map((exp) =>
             exp._id === id ? res.data : exp
@@ -35,7 +35,7 @@ export default function ExpenseTrack() {
         .catch((err) => console.error("Update error:", err));
     } else {
       // ✅ Correct new data object
-      axios.post('https://backend-1-m9pj.onrender.com/post', { title, amount: Number(amount) })
+      axios.post('https://backend-1-m9pj.onrender.com/post/api', { title, amount: Number(amount) })
         .then(response => {
           setExpenses([...expenses, response.data]); // ✅ Add new item
         })
@@ -46,7 +46,7 @@ export default function ExpenseTrack() {
   };
 
   const deleteExpense = (id) => {
-    axios.delete(`https://backend-1-m9pj.onrender.com/${id}`)
+    axios.delete(`https://backend-1-m9pj.onrender.com/api/${id}`)
       .then(() => setExpenses(expenses.filter((exp) => exp._id !== id)))
       .catch((err) => console.error("Delete error:", err));
   };
